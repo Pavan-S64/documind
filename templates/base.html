@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DocuMind{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --dm-bg: #fafafa;
+      --dm-surface: #ffffff;
+      --dm-border: #e5e7eb;
+      --dm-border-hover: #d1d5db;
+      --dm-text: #111827;
+      --dm-muted: #6b7280;
+      --dm-accent: #4f46e5;
+      --dm-accent-hover: #4338ca;
+      --dm-accent-soft: #eef2ff;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--dm-bg);
+      color: var(--dm-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .dm-navbar {
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--dm-border);
+    }
+
+    .dm-brand-mark {
+      width: 28px;
+      height: 28px;
+      background-color: var(--dm-accent);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.02em;
+    }
+
+    .dm-card {
+      background-color: var(--dm-surface);
+      border: 1px solid var(--dm-border);
+      border-radius: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .dm-card-hover:hover {
+      border-color: var(--dm-border-hover);
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.04);
+    }
+
+    .btn-dm-primary {
+      background-color: var(--dm-accent);
+      border: 1px solid var(--dm-accent);
+      color: #ffffff;
+      font-weight: 500;
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-dm-primary:hover,
+    .btn-dm-primary:focus {
+      background-color: var(--dm-accent-hover);
+      border-color: var(--dm-accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-dm-secondary {
+      background-color: #ffffff;
+      border: 1px solid var(--dm-border);
+      color: var(--dm-text);
+      font-weight: 500;
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-dm-secondary:hover {
+      background-color: #f3f4f6;
+      border-color: var(--dm-border-hover);
+      color: var(--dm-text);
+    }
+
+    .form-control {
+      border: 1px solid var(--dm-border);
+      border-radius: 8px;
+      font-size: 0.875rem;
+      padding: 0.55rem 0.75rem;
+      color: var(--dm-text);
+    }
+
+    .form-control:focus {
+      border-color: var(--dm-accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .text-dm-muted {
+      color: var(--dm-muted);
+    }
+
+    .dm-nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--dm-muted);
+      text-decoration: none;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .dm-nav-link:hover {
+      color: var(--dm-text);
+      background-color: #f3f4f6;
+    }
+
+    .dm-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background-color: var(--dm-accent-soft);
+      color: var(--dm-accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body class="min-vh-100 d-flex flex-column">
+  <nav class="navbar dm-navbar sticky-top py-2">
+    <div class="container" style="max-width: 1040px;">
+      <div class="d-flex align-items-center gap-4">
+        <a class="d-flex align-items-center gap-2 text-decoration-none text-dark" href="{% url 'dashboard' %}">
+          <span class="dm-brand-mark">D</span>
+          <span class="fw-semibold" style="font-size: 0.95rem; letter-spacing: -0.02em;">DocuMind</span>
+        </a>
+        <div class="d-none d-sm-flex align-items-center gap-1">
+          <a href="{% url 'dashboard' %}" class="dm-nav-link">Dashboard</a>
+          <a href="{% url 'document_list' %}" class="dm-nav-link">Documents</a>
+          <a href="{% url 'chat_workspace' %}" class="dm-nav-link">Chat</a>
+          <a href="{% url 'upload_document' %}" class="dm-nav-link">Upload</a>
+          
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="dm-avatar">{{ request.user.username|first }}</span>
+          <span class="small fw-medium d-none d-sm-inline">{{ request.user.username }}</span>
+        </div>
+        <form method="post" action="{% url 'logout' %}" class="m-0">
+          {% csrf_token %}
+          <button type="submit" class="btn-dm-secondary py-1 px-2" style="font-size: 0.8rem;">Sign out</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5 flex-grow-1" style="max-width: 1040px;">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
