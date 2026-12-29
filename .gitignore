@@ -1,22 +1,10 @@
-# Virtual environment
-venv/
+﻿venv/
 .venv/
-
-# Environment variables
 .env
-
-# Python cache
 __pycache__/
-*.pyc
-
-# Hugging Face cache
+*.py[cod]
+*.sqlite3
+db.sqlite3-journal
 .hf_cache/
-
-# ChromaDB
 chroma_db/
-
-# VS Code
-.vscode/
-
-# OS files
-.DS_Store
+media/
