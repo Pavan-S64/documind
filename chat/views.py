@@ -41,27 +41,27 @@ def create_session_view(request):
 def send_message_view(request, session_id):
     session = get_object_or_404(ChatSession, pk=session_id, user=request.user)
     prompt = request.POST.get("message", "").strip()
-    result = ask_documents(request.user, prompt)
-
+    
     if prompt:
+         
         ChatMessage.objects.create(
-            session=session,
-            role=ChatMessage.Role.ASSISTANT,
-            content=result.get("answer", ""),
-            sources=result.get("sources", []),
+        session=session,
+        role=ChatMessage.Role.USER,
+        content=prompt,
         )
-
-        if session.title == "New Chat":
-            session.title = prompt[:45]
-            session.save(update_fields=["title"])
+        result = ask_documents(request.user, prompt)
 
         # Placeholder response until ai_engine is connected
         ChatMessage.objects.create(
-            session=session,
-            role=ChatMessage.Role.ASSISTANT,
-            content="AI engine is not connected yet. Once Member 1 shares the RAG function, answers with PDF citations will appear here.",
-            sources=[],
+        session=session,
+        role=ChatMessage.Role.ASSISTANT,
+        content=result.get("answer", ""),
+        sources=result.get("sources", []),
         )
+        
+        if session.title == "New Chat":
+            session.title = prompt[:45]
+            session.save(update_fields=["title"])
 
     return redirect("chat_session", session_id=session.pk)
 
