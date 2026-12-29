@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Documents — DocuMind{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <div>
+    <h1 class="h4 fw-semibold mb-1" style="letter-spacing: -0.02em;">Documents</h1>
+    <p class="small text-dm-muted mb-0">Manage your uploaded PDFs and check their indexing status.</p>
+  </div>
+  <a href="{% url 'upload_document' %}" class="btn-dm-primary text-decoration-none">
+    + Upload PDF
+  </a>
+</div>
+
+<div class="dm-card overflow-hidden">
+  {% if documents %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead style="background-color: #fafafa; border-bottom: 1px solid #e5e7eb;">
+          <tr class="small text-dm-muted">
+            <th class="fw-medium py-3 ps-4">Title</th>
+            <th class="fw-medium py-3">Status</th>
+            <th class="fw-medium py-3">Pages</th>
+            <th class="fw-medium py-3">Uploaded</th>
+            <th class="fw-medium py-3 pe-4 text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for doc in documents %}
+            <tr style="border-bottom: 1px solid #f3f4f6;">
+              <td class="py-3 ps-4">
+                <div class="fw-medium" style="font-size: 0.9rem;">{{ doc.title }}</div>
+                <div class="small text-dm-muted text-truncate" style="max-width: 280px;">
+                  {{ doc.file.name|cut:"pdfs/" }}
+                </div>
+              </td>
+              <td class="py-3">
+                {% if doc.status == "indexed" %}
+                  <span class="badge rounded-pill fw-medium" style="background-color: #ecfdf5; color: #065f46; font-size: 0.72rem;">Indexed</span>
+                {% elif doc.status == "processing" %}
+                  <span class="badge rounded-pill fw-medium" style="background-color: #eef2ff; color: #4f46e5; font-size: 0.72rem;">Processing</span>
+                {% elif doc.status == "failed" %}
+                  <span class="badge rounded-pill fw-medium" style="background-color: #fef2f2; color: #991b1b; font-size: 0.72rem;">Failed</span>
+                {% else %}
+                  <span class="badge rounded-pill fw-medium" style="background-color: #f3f4f6; color: #374151; font-size: 0.72rem;">Uploaded</span>
+                {% endif %}
+              </td>
+              <td class="py-3 small text-dm-muted">
+                {% if doc.total_pages %}{{ doc.total_pages }}{% else %}—{% endif %}
+              </td>
+              <td class="py-3 small text-dm-muted">
+                {{ doc.created_at|date:"M d, Y" }}
+              </td>
+              <td class="py-3 pe-4 text-end">
+                <form method="post" action="{% url 'delete_document' doc.pk %}" class="d-inline" onsubmit="return confirm('Delete this document permanently?');">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-dm-secondary py-1 px-2" style="font-size: 0.78rem; color: #dc2626; border-color: #fee2e2;">
+                    Delete
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="p-5 text-center">
+      <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center rounded-3" style="width: 44px; height: 44px; background-color: #eef2ff; color: #4f46e5;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+      </div>
+      <h2 class="h6 fw-semibold mb-1">No documents yet</h2>
+      <p class="small text-dm-muted mb-3">Upload your first PDF to start building your knowledge base.</p>
+      <a href="{% url 'upload_document' %}" class="btn-dm-primary text-decoration-none">Upload PDF</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
