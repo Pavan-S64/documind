@@ -1,23 +1,23 @@
+from ai_engine.pdf_loader import extract_pages
 from .models import Document
 
-
 def index_document(document: Document) -> bool:
-    """
-    Hook for Member 1's ai_engine indexing function.
-    Replace the placeholder block with the real call once ready.
-    """
     document.status = Document.Status.PROCESSING
     document.save(update_fields=["status"])
 
     try:
-        # TODO: Replace with Member 1's ingestion call, e.g.:
-        # from ai_engine.pipeline import ingest_pdf
-        # total_pages = ingest_pdf(document.file.path, document_id=document.pk)
-        # document.total_pages = total_pages
+        pages = extract_pages(document.file.path)
 
+        # Saare pages ka text jodo, check karo kuch hai bhi ya nahi
+        full_text = "".join(page["text"] for page in pages)
+        if not full_text.strip():
+            raise ValueError("PDF me koi text nahi mila")
+
+        document.total_pages = len(pages)
         document.status = Document.Status.INDEXED
         document.save(update_fields=["status", "total_pages"])
         return True
+
     except Exception:
         document.status = Document.Status.FAILED
         document.save(update_fields=["status"])
