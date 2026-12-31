@@ -20,16 +20,40 @@ def dashboard_view(request):
 
 @login_required
 def document_list_view(request):
+    query = request.GET.get("q", "").strip()
     documents = Document.objects.filter(user=request.user)
-    return render(request, "document_list.html", {"documents": documents})
 
+    if query:
+        documents = documents.filter(title__icontains=query)
+
+    return render(
+        request,
+        "document_list.html",
+        {"documents": documents, "query": query},
+    )
+    
 @login_required
 def upload_document_view(request):
     if request.method == "POST":
         form = DocumentUploadForm(request.POST, request.FILES)
         if form.is_valid():
+            title = form.cleaned_data["title"].strip()
+
+            already_exists = Document.objects.filter(
+                user=request.user,
+                title__iexact=title,
+            ).exists()
+
+            if already_exists:
+                messages.error(
+                    request,
+                    f'"{title}" is already uploaded. Delete the old one first.',
+                )
+                return redirect("upload_document")
+
             document = form.save(commit=False)
             document.user = request.user
+            document.title = title
             document.status = document.Status.UPLOADED
             document.save()
             index_document(document)
