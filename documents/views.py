@@ -5,7 +5,7 @@ from django.views.decorators.http import require_POST
 from chat.models import ChatSession
 from .forms import DocumentUploadForm
 from .models import Document
-from .services import index_document
+from .services import delete_document_data, index_document
 
 @login_required
 def dashboard_view(request):
@@ -50,6 +50,9 @@ def upload_document_view(request):
 def delete_document_view(request, pk):
     document = get_object_or_404(Document, pk=pk, user=request.user)
     title = document.title
+
+    delete_document_data(document)
+
     if document.file:
         document.file.delete(save=False)
     document.delete()
