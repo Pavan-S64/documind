@@ -20,20 +20,17 @@
       --dm-accent-hover: #4338ca;
       --dm-accent-soft: #eef2ff;
     }
-
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--dm-bg);
       color: var(--dm-text);
       -webkit-font-smoothing: antialiased;
     }
-
     .dm-navbar {
       background-color: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--dm-border);
     }
-
     .dm-brand-mark {
       width: 28px;
       height: 28px;
@@ -47,19 +44,16 @@
       justify-content: center;
       letter-spacing: -0.02em;
     }
-
     .dm-card {
       background-color: var(--dm-surface);
       border: 1px solid var(--dm-border);
       border-radius: 12px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
     .dm-card-hover:hover {
       border-color: var(--dm-border-hover);
       box-shadow: 0 4px 12px rgba(17, 24, 39, 0.04);
     }
-
     .btn-dm-primary {
       background-color: var(--dm-accent);
       border: 1px solid var(--dm-accent);
@@ -70,14 +64,12 @@
       font-size: 0.875rem;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-
     .btn-dm-primary:hover,
     .btn-dm-primary:focus {
       background-color: var(--dm-accent-hover);
       border-color: var(--dm-accent-hover);
       color: #ffffff;
     }
-
     .btn-dm-secondary {
       background-color: #ffffff;
       border: 1px solid var(--dm-border);
@@ -88,13 +80,11 @@
       font-size: 0.875rem;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-
     .btn-dm-secondary:hover {
       background-color: #f3f4f6;
       border-color: var(--dm-border-hover);
       color: var(--dm-text);
     }
-
     .form-control {
       border: 1px solid var(--dm-border);
       border-radius: 8px;
@@ -102,16 +92,13 @@
       padding: 0.55rem 0.75rem;
       color: var(--dm-text);
     }
-
     .form-control:focus {
       border-color: var(--dm-accent);
       box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
     }
-
     .text-dm-muted {
       color: var(--dm-muted);
     }
-
     .dm-nav-link {
       font-size: 0.875rem;
       font-weight: 500;
@@ -121,12 +108,10 @@
       border-radius: 6px;
       transition: color 0.15s ease, background-color 0.15s ease;
     }
-
     .dm-nav-link:hover {
       color: var(--dm-text);
       background-color: #f3f4f6;
     }
-
     .dm-avatar {
       width: 28px;
       height: 28px;
@@ -155,7 +140,6 @@
           <a href="{% url 'document_list' %}" class="dm-nav-link">Documents</a>
           <a href="{% url 'chat_workspace' %}" class="dm-nav-link">Chat</a>
           <a href="{% url 'upload_document' %}" class="dm-nav-link">Upload</a>
-          
         </div>
       </div>
 
@@ -173,6 +157,14 @@
   </nav>
 
   <main class="container py-5 flex-grow-1" style="max-width: 1040px;">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} rounded-3 py-2 px-3 mb-3 small" role="alert">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
     {% block content %}{% endblock %}
   </main>
 

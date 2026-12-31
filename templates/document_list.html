@@ -52,6 +52,7 @@
                 {{ doc.created_at|date:"M d, Y" }}
               </td>
               <td class="py-3 pe-4 text-end">
+                <a href="{{ doc.file.url }}" target="_blank" class="btn-dm-secondary py-1 px-2 text-decoration-none me-1" style="font-size: 0.78rem;">View</a>
                 <form method="post" action="{% url 'delete_document' doc.pk %}" class="d-inline" onsubmit="return confirm('Delete this document permanently?');">
                   {% csrf_token %}
                   <button type="submit" class="btn-dm-secondary py-1 px-2" style="font-size: 0.78rem; color: #dc2626; border-color: #fee2e2;">

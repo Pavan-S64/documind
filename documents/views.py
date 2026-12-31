@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -17,12 +18,10 @@ def dashboard_view(request):
     }
     return render(request, "dashboard.html", context)
 
-
 @login_required
 def document_list_view(request):
     documents = Document.objects.filter(user=request.user)
     return render(request, "document_list.html", {"documents": documents})
-
 
 @login_required
 def upload_document_view(request):
@@ -34,19 +33,25 @@ def upload_document_view(request):
             document.status = document.Status.UPLOADED
             document.save()
             index_document(document)
+
+            if document.status == Document.Status.INDEXED:
+                messages.success(request, f'"{document.title}" uploaded and indexed successfully.')
+            else:
+                messages.error(request, f'"{document.title}" uploaded, but indexing failed.')
+
             return redirect("document_list")
-            
     else:
         form = DocumentUploadForm()
 
     return render(request, "upload.html", {"form": form})
 
-
 @login_required
 @require_POST
 def delete_document_view(request, pk):
     document = get_object_or_404(Document, pk=pk, user=request.user)
+    title = document.title
     if document.file:
         document.file.delete(save=False)
     document.delete()
+    messages.success(request, f'"{title}" deleted.')
     return redirect("document_list")

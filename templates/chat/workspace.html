@@ -13,21 +13,21 @@
       <div class="small fw-medium text-dm-muted px-2 mb-2">History</div>
       <div class="d-flex flex-column gap-1 flex-grow-1 overflow-auto">
         {% for s in sessions %}
-          <div class="d-flex align-items-center justify-content-between rounded-2 px-2 py-1 {% if active_session and s.pk == active_session.pk %}bg-light{% endif %}">
-            <a
-              href="{% url 'chat_session' s.pk %}"
-              class="text-decoration-none text-truncate small flex-grow-1 {% if active_session and s.pk == active_session.pk %}fw-semibold text-dark{% else %}text-dm-muted{% endif %}"
-              title="{{ s.title }}"
-            >
-              {{ s.title }}
-            </a>
-            <form method="post" action="{% url 'delete_chat_session' s.pk %}" class="ms-1">
-              {% csrf_token %}
-              <button type="submit" class="btn btn-sm border-0 p-0 text-dm-muted" style="font-size: 0.75rem;" title="Delete">&times;</button>
-            </form>
-          </div>
+        <div
+          class="d-flex align-items-center justify-content-between rounded-2 px-2 py-1 {% if active_session and s.pk == active_session.pk %}bg-light{% endif %}">
+          <a href="{% url 'chat_session' s.pk %}"
+            class="text-decoration-none text-truncate small flex-grow-1 {% if active_session and s.pk == active_session.pk %}fw-semibold text-dark{% else %}text-dm-muted{% endif %}"
+            title="{{ s.title }}">
+            {{ s.title }}
+          </a>
+          <form method="post" action="{% url 'delete_chat_session' s.pk %}" class="ms-1">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm border-0 p-0 text-dm-muted" style="font-size: 0.75rem;"
+              title="Delete">&times;</button>
+          </form>
+        </div>
         {% empty %}
-          <p class="small text-dm-muted px-2 mb-0">No chats yet.</p>
+        <p class="small text-dm-muted px-2 mb-0">No chats yet.</p>
         {% endfor %}
       </div>
     </div>
@@ -36,53 +36,52 @@
   <div class="col-12 col-md-8 col-lg-9">
     <div class="dm-card d-flex flex-column h-100" style="min-height: 70vh;">
       {% if active_session %}
-        <div class="px-4 py-3 border-bottom d-flex justify-content-between align-items-center" style="border-color: #e5e7eb !important;">
-          <div class="fw-semibold small text-truncate">{{ active_session.title }}</div>
-          <span class="badge rounded-pill fw-medium" style="background-color: #eef2ff; color: #4f46e5; font-size: 0.7rem;">PDF Q&amp;A</span>
-        </div>
+      <div class="px-4 py-3 border-bottom d-flex justify-content-between align-items-center"
+        style="border-color: #e5e7eb !important;">
+        <div class="fw-semibold small text-truncate">{{ active_session.title }}</div>
+        <span class="badge rounded-pill fw-medium"
+          style="background-color: #eef2ff; color: #4f46e5; font-size: 0.7rem;">PDF Q&amp;A</span>
+      </div>
 
-        <div class="p-4 flex-grow-1 overflow-auto d-flex flex-column gap-3" style="max-height: 55vh;">
-          {% for msg in messages %}
-            <div class="rounded-3 px-3 py-2 small" style="max-width: 85%; background-color: #f3f4f6; color: #111827; border: 1px solid #e5e7eb;">
-              <div>{{ msg.content }}</div>
-              {% if msg.sources %}
-                <div class="d-flex flex-wrap gap-1 mt-2 pt-2 border-top" style="border-color: #e5e7eb !important;">
-                  {% for src in msg.sources %}
-                    <span class="badge rounded-pill fw-medium" style="background-color: #eef2ff; color: #4f46e5; font-size: 0.68rem;">
-                      {{ src.title }}{% if src.page %} · p.{{ src.page }}{% endif %}
-                    </span>
-                  {% endfor %}
-                </div>
-              {% endif %}
-            </div>
-          {% empty %}
-            <div class="my-auto text-center text-dm-muted small">
-              Ask a question about your uploaded PDFs to start the conversation.
-            </div>
-          {% endfor %}
+      <div class="p-4 flex-grow-1 overflow-auto d-flex flex-column gap-3" style="max-height: 55vh;">
+        {% for msg in chat_messages %}
+        <div
+          class="rounded-3 px-3 py-2 small {% if msg.role == 'user' %}align-self-end{% else %}align-self-start{% endif %}"style="max-width: 85%; {% if msg.role == 'user' %}background-color: #4f46e5; color: #ffffff;{% else %}background-color: #f3f4f6; color: #111827; border: 1px solid #e5e7eb;{% endif %}">
+          <div>{{ msg.content|linebreaksbr }}</div>
+          {% if msg.sources %}
+          <div class="d-flex flex-wrap gap-1 mt-2 pt-2 border-top" style="border-color: #e5e7eb !important;">
+            {% for src in msg.sources %}
+            <span class="badge rounded-pill fw-medium"
+              style="background-color: #eef2ff; color: #4f46e5; font-size: 0.68rem;">
+              {{ src.title }}{% if src.page %} · p.{{ src.page }}{% endif %}
+            </span>
+            {% endfor %}
+          </div>
+          {% endif %}
         </div>
-        
-        <form method="post" action="{% url 'send_chat_message' active_session.pk %}" class="p-3 border-top d-flex gap-2" style="border-color: #e5e7eb !important;">
-          {% csrf_token %}
-          <input
-            type="text"
-            name="message"
-            class="form-control"
-            placeholder="Ask anything about your documents..."
-            autocomplete="off"
-            required
-          >
-          <button type="submit" class="btn-dm-primary px-4">Send</button>
-        </form>
+        {% empty %}
+        <div class="my-auto text-center text-dm-muted small">
+          Ask a question about your uploaded PDFs to start the conversation.
+        </div>
+        {% endfor %}
+      </div>
+
+      <form method="post" action="{% url 'send_chat_message' active_session.pk %}" class="p-3 border-top d-flex gap-2"
+        style="border-color: #e5e7eb !important;">
+        {% csrf_token %}
+        <input type="text" name="message" class="form-control" placeholder="Ask anything about your documents..."
+          autocomplete="off" required>
+        <button type="submit" class="btn-dm-primary px-4">Send</button>
+      </form>
       {% else %}
-        <div class="my-auto p-5 text-center">
-          <h2 class="h6 fw-semibold mb-1">Start a new chat</h2>
-          <p class="small text-dm-muted mb-3">Create a chat session to query your indexed PDFs.</p>
-          <form method="post" action="{% url 'create_chat_session' %}">
-            {% csrf_token %}
-            <button type="submit" class="btn-dm-primary">+ New chat</button>
-          </form>
-        </div>
+      <div class="my-auto p-5 text-center">
+        <h2 class="h6 fw-semibold mb-1">Start a new chat</h2>
+        <p class="small text-dm-muted mb-3">Create a chat session to query your indexed PDFs.</p>
+        <form method="post" action="{% url 'create_chat_session' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn-dm-primary">+ New chat</button>
+        </form>
+      </div>
       {% endif %}
     </div>
   </div>
