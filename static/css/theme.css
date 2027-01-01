@@ -1,0 +1,358 @@
+/* 1. Dark Mode (Default) */
+:root,
+[data-theme="dark"] {
+  --dm-bg: #0b0d11;
+  --dm-sidebar: #111319;
+  --dm-surface: #161922;
+  --dm-surface-alt: #1e222e;
+  --dm-border: #262b38;
+  --dm-border-hover: #384054;
+  --dm-text: #f1f5f9;
+  --dm-muted: #94a3b8;
+  --dm-accent: #6366f1;
+  --dm-accent-hover: #818cf8;
+  --dm-accent-soft: rgba(99, 102, 241, 0.15);
+  --dm-user-bubble: #4f46e5;
+  --dm-user-text: #ffffff;
+  --dm-bot-bubble: #1c202b;
+  --dm-bot-text: #e2e8f0;
+}
+
+/* 2. Light Mode */
+[data-theme="light"] {
+  --dm-bg: #f8fafc;
+  --dm-sidebar: #ffffff;
+  --dm-surface: #ffffff;
+  --dm-surface-alt: #f1f5f9;
+  --dm-border: #e2e8f0;
+  --dm-border-hover: #cbd5e1;
+  --dm-text: #0f172a;
+  --dm-muted: #64748b;
+  --dm-accent: #4f46e5;
+  --dm-accent-hover: #4338ca;
+  --dm-accent-soft: #eef2ff;
+  --dm-user-bubble: #4f46e5;
+  --dm-user-text: #ffffff;
+  --dm-bot-bubble: #f1f5f9;
+  --dm-bot-text: #0f172a;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--dm-bg);
+  color: var(--dm-text);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* App Shell Layout */
+.dm-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dm-sidebar {
+  width: 240px;
+  background-color: var(--dm-sidebar);
+  border-right: 1px solid var(--dm-border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0.9rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+  transition: width 0.25s ease, padding 0.25s ease, opacity 0.2s ease, border-color 0.2s ease;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.dm-sidebar.collapsed {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-right-color: transparent;
+  opacity: 0;
+}
+
+.dm-main {
+  flex-grow: 1;
+  padding: 1.5rem 2rem;
+  min-width: 0;
+  width: 100%;
+  transition: all 0.25s ease;
+}
+
+.dm-topbar-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--dm-surface);
+  border: 1px solid var(--dm-border);
+  color: var(--dm-text);
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dm-topbar-toggle:hover {
+  border-color: var(--dm-border-hover);
+  background-color: var(--dm-surface-alt);
+}
+
+.dm-brand-mark {
+  width: 30px;
+  height: 30px;
+  background-color: var(--dm-accent);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dm-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--dm-muted);
+  text-decoration: none;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.dm-nav-item:hover,
+.dm-nav-item.active {
+  color: var(--dm-text);
+  background-color: var(--dm-surface-alt);
+}
+
+.dm-nav-item.active {
+  color: var(--dm-accent);
+  background-color: var(--dm-accent-soft);
+}
+
+.dm-card {
+  background-color: var(--dm-surface);
+  border: 1px solid var(--dm-border);
+  border-radius: 14px;
+  transition: border-color 0.15s ease;
+}
+
+.dm-card-hover:hover {
+  border-color: var(--dm-border-hover);
+}
+
+.btn-dm-primary {
+  background-color: var(--dm-accent);
+  border: 1px solid var(--dm-accent);
+  color: #ffffff;
+  font-weight: 500;
+  border-radius: 9px;
+  padding: 0.52rem 1.05rem;
+  font-size: 0.875rem;
+  transition: background-color 0.15s ease;
+}
+
+.btn-dm-primary:hover,
+.btn-dm-primary:focus {
+  background-color: var(--dm-accent-hover);
+  border-color: var(--dm-accent-hover);
+  color: #ffffff;
+}
+
+.btn-dm-secondary {
+  background-color: var(--dm-surface-alt);
+  border: 1px solid var(--dm-border);
+  color: var(--dm-text);
+  font-weight: 500;
+  border-radius: 9px;
+  padding: 0.52rem 1.05rem;
+  font-size: 0.875rem;
+  transition: all 0.15s ease;
+}
+
+.btn-dm-secondary:hover {
+  border-color: var(--dm-border-hover);
+  color: var(--dm-text);
+}
+
+.form-control {
+  background-color: var(--dm-surface-alt);
+  border: 1px solid var(--dm-border);
+  border-radius: 9px;
+  font-size: 0.875rem;
+  padding: 0.58rem 0.8rem;
+  color: var(--dm-text);
+}
+
+.form-control::placeholder {
+  color: var(--dm-muted);
+}
+
+.form-control:focus {
+  background-color: var(--dm-surface-alt);
+  color: var(--dm-text);
+  border-color: var(--dm-accent);
+  box-shadow: 0 0 0 3px var(--dm-accent-soft);
+}
+
+.text-dm-muted {
+  color: var(--dm-muted) !important;
+}
+
+.dm-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background-color: var(--dm-accent-soft);
+  color: var(--dm-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* Collapsible Chat Layout */
+.dm-chat-layout {
+  display: flex;
+  gap: 1rem;
+  height: calc(100vh - 7.5rem);
+  min-height: 400px;
+}
+
+.dm-history-panel {
+  width: 260px;
+  flex-shrink: 0;
+  transition: width 0.25s ease, opacity 0.2s ease, margin 0.25s ease;
+  overflow: hidden;
+}
+
+.dm-history-panel.collapsed {
+  width: 0;
+  opacity: 0;
+  margin-right: -1rem;
+  pointer-events: none;
+}
+
+.dm-chat-main {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dm-chat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.48rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  color: var(--dm-muted);
+  transition: background-color 0.15s ease;
+}
+
+.dm-chat-item:hover {
+  background-color: var(--dm-surface-alt);
+  color: var(--dm-text);
+}
+
+.dm-chat-item.active {
+  background-color: var(--dm-accent-soft);
+  color: var(--dm-accent);
+  font-weight: 600;
+}
+
+.dm-msg-user {
+  background-color: var(--dm-user-bubble);
+  color: var(--dm-user-text);
+  border-radius: 14px 14px 4px 14px;
+  padding: 0.7rem 1rem;
+  max-width: 78%;
+  align-self: flex-end;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.dm-msg-bot {
+  background-color: var(--dm-bot-bubble);
+  color: var(--dm-bot-text);
+  border: 1px solid var(--dm-border);
+  border-radius: 14px 14px 14px 4px;
+  padding: 0.75rem 1rem;
+  max-width: 82%;
+  align-self: flex-start;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.dm-source-badge {
+  background-color: var(--dm-accent-soft);
+  color: var(--dm-accent);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.dm-badge-accent {
+  background-color: var(--dm-accent-soft);
+  color: var(--dm-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Apply saved collapsed state immediately on page load without animating */
+html.dm-sidebar-is-collapsed .dm-sidebar {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-right-color: transparent;
+  opacity: 0;
+  transition: none;
+}
+
+html.dm-history-is-collapsed .dm-history-panel {
+  width: 0;
+  opacity: 0;
+  margin-right: -1rem;
+  pointer-events: none;
+  transition: none;
+}
+
+/* Custom thin scrollbar matching active theme */
+#chatScroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dm-border-hover) transparent;
+}
+
+#chatScroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+#chatScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#chatScroll::-webkit-scrollbar-thumb {
+  background-color: var(--dm-border-hover);
+  border-radius: 999px;
+}
+
+#chatScroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--dm-muted);
+}

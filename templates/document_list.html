@@ -42,8 +42,7 @@
       {% elif document.status == "failed" %}
       <span class="badge rounded-pill" style="background-color: #fef2f2; color: #b91c1c;">Failed</span>
       {% else %}
-      <span class="badge rounded-pill" style="background-color: #fffbeb; color: #b45309;">{{ document.get_status_display
-        }}</span>
+      <span class="badge rounded-pill" style="background-color: #fffbeb; color: #b45309;">{{ document.get_status_display }}</span>
       {% endif %}
 
       {% if document.file %}
@@ -65,13 +64,8 @@
     <p class="mb-1 fw-medium">No documents found for "{{ query }}"</p>
     <p class="text-dm-muted small mb-0">Try a different name, or clear the search.</p>
     {% else %}
-    {% if query %}
-    <p class="mb-1 fw-medium">No documents found for "{{ query }}"</p>
-    <p class="text-dm-muted small mb-3">Try a different name, or clear the search.</p>
-    {% else %}
     <p class="mb-1 fw-medium">No documents yet</p>
     <p class="text-dm-muted small mb-3">Upload your first PDF to start building your knowledge base.</p>
-    {% endif %}
     <a href="{% url 'upload_document' %}" class="btn-dm-primary text-decoration-none">Upload PDF</a>
     {% endif %}
   </div>
